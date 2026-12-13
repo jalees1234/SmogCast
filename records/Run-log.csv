@@ -1,0 +1,1 @@
+Date,Git hash,Platform,Compiler and flags,Timer resolution,Tier,Seed,Members,Mode,Actual threads,Run number,Warmup or measured,Input seconds,Stencil seconds,Reductions seconds,Output seconds,Other seconds,Total wall seconds,Checker status,Max abs error,Max rel error,Threshold flips,Log path,Failure or notes
