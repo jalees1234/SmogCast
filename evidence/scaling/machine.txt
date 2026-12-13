@@ -1,0 +1,30 @@
+Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+model name	: Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Namespace(members=1, reps=5, threads=[1, 2, 4, 7], out='results/20261213-160835')
+Allowed CPUs 4
+Monotonic resolution (s) 1e-09
+Build #!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p bin
+flags=(-std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic)
+g++ "${flags[@]}" src/serial.cpp -o bin/serial
+g++ "${flags[@]}" -fopenmp src/openmp.cpp -o bin/openmp
+
+Commit afc1e1264ea10ca546a9c2c89f24f1e1145aa568 M SHA256SUMS
+?? PHASE1.md
+?? bin/
+?? data/holdout.csv
+?? data/initial.csv
+?? results/
+?? run.sh
+?? scripts/
+?? src/
+?? tests/
+9611fc1dc19a5ac797a85905468bcd9d9c4ade08403b8e7873a56498053f2cf5 src/input.hpp
+eff9b1d7d4ac07556b793ba0ced85e4cf637394458c9d6cbc38aa7db7f5e48f9 src/openmp.cpp
+0d5a74add86326237f044c13e59163b4fe61cc4fb83494ef8b3dab6bcbe3ea74 src/run.hpp
+b7285f0cf9a5d0be0d784b5cd9fa5fc4ab76152af75c5746dfd5541edc4a95c4 src/serial.cpp
+b450229ca173358f0cb654ce0677fbafb7621028f95efcd06326d188c1fb019f src/statistics.hpp
+902ff59841f46afdd577b732c4c9f14390ec53c3ae53493b898cefa60b169ba4 src/stencil.hpp
