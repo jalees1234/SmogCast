@@ -1,0 +1,4 @@
+PASS: uniform, signed gradients, emission, decay, weighting, ties and strict thresholds
+PASS: uniform, signed gradients, emission, decay, weighting, ties and strict thresholds
+S PASS: members 16 hours 48, map rows 691200 max absolute error 1.922302317325375e-10
+M PASS: members 16 hours 48, map rows 691200 max absolute error 2.6713564693636727e-10
