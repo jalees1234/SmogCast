@@ -1,2 +1,5 @@
 Week,Date,Member,Student ID,Task actually completed,Commit hash,Review or test evidence,Issue,Next action
-2026-12-16,2026-12-16,Muhammad Usman Danial,F2023266622,OpenMP S/M benchmarking and thread scaling analysis,,Full and scaling checks passed; evidence/usman/,None,Complete performance report and submit pull request
+2026-W50,2026-12-13,Muhammad Jalees,F2023266408,Added Kaggle extracts and experiment templates,afc1e12,data/SOURCES.md and SHA256SUMS,Spatial inputs unavailable,Document model assumptions
+2026-W50,2026-12-13,Muhammad Jalees,F2023266408,"Integrated AI-assisted code and ran quick, full and scaling checks",bd3b0cf,evidence/full/checks.txt and evidence/scaling/summary.csv,Seven-thread slowdown,Compare minima and medians
+2026-W51,2026-12-16,Muhammad Usman Danial,F2023266622,OpenMP S/M benchmarking and thread scaling analysis and performance review,b35b7f2,Full and scaling checks passed; evidence/usman/ and docs/Performance-Review.md,None,Retain merged review and benchmark evidence
+2026-W51,2026-12-16,Aimen Rauf,F2023266446,Documented numerical correctness review,58c7eeb,docs/Correctness-Review.md,See review findings,Retain review with submission
