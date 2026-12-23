@@ -1,0 +1,5 @@
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+PASS: uniform, signed gradients, emission, decay, weighting, ties and strict thresholds
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+S,1,4,0.039092654,0.36364666,0.133168911,0.28438537,0.822065431
+PASS Archer + ThreadSanitizer

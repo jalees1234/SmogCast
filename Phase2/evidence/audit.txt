@@ -1,0 +1,9 @@
+S-1 PASS serial 0.258696974 CUDA 0.520298952 0.42682418 first trial ratio 0.497
+S-5 PASS serial 0.406900698 CUDA 0.575539304 0.518525956 first trial ratio 0.707
+S-16 PASS serial 0.891115885 CUDA 1.111656816 first trial ratio 0.802
+M-1 PASS serial 2.760061356 CUDA 0.74531336 0.584846175 first trial ratio 3.703
+M-5 PASS serial 11.26847625 CUDA 1.70967023 1.450030252 first trial ratio 6.591
+S-1-edge PASS serial 0.277815992 CUDA 0.380597236 0.397423178 first trial ratio 0.73
+M-16 PASS serial 35.86764434 CUDA 4.023705054 first trial ratio 8.914
+PASS 49 CPU rows and 19 GPU-host rows. All seven serial baselines agree across hosts.
+Maximum reported CUDA absolute difference 1.7053025658242404e-12

@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmogCast | Verification</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw 5%;max-width:1100px;background:#f4f6f2;color:#163538;font:16px/1.5 system-ui}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;margin:12px 0 2px}h2{font-size:19px;margin:0 0 12px}small,header{font-size:13px;color:#476362}header{letter-spacing:2px;font-weight:bold}section,.bar{background:white;padding:22px;border:1px solid #d2ded8;border-radius:14px}main{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:20px}input{flex:1;min-width:100px;accent-color:#05665f}select{padding:6px}b,td:last-child{color:#006859}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:16px 0}article{padding:13px 6px;text-align:center;border-radius:6px;font-size:21px}canvas{width:100%;max-width:310px;image-rendering:pixelated;display:block;margin:10px auto}table{width:100%;text-align:left;font:14px/2 monospace;border-collapse:collapse}td,th{padding:4px 9px;border-bottom:1px solid #ddd}section{overflow:auto}a{color:#05665f}@media(max-width:740px){main{grid-template-columns:1fr}}
+</style>
+<header>CC425 &nbsp; / &nbsp; PHASE 02 &nbsp; / &nbsp; LAHORE</header>
+<h1>SmogCast verification</h1>
+<b>@COUNT@ runs passed</b> &nbsp; @MODES@ &nbsp; · &nbsp; <a href="#checks">See comparisons ↓</a>
+<p>Tier S · 120 × 120 cells · 48 hours · 16 historical weather scenarios. These values illustrate the solver with proxy zones and equal weights. They are unsuitable for public advisories.</p>
+<div class="bar"><label>Scenario <select id="member"></select></label><label for="hour" id="label"></label><input type="range" id="hour" min="1" max="48" value="5"></div>
+<main><section><h2>Zone means · PM2.5 (µg/m³)</h2><small>North at top · darker orange indicates higher means</small><div id="grid"></div><div id="details"></div><p><small>Each zone covers 40 × 40 cells. Matching rows reflect uniform initial values and a spatially uniform eastern boundary.</small></p></section>
+<section><h2>Share of scenarios above <select id="threshold"><option>150</option><option>250</option></select></h2>
+<small>All 16 scenarios combined · 1 km cells · north up</small>
+<canvas id="map" width="120" height="120"></canvas>
+<div style="height:9px;background:linear-gradient(90deg,#e9f2ed,#005655)"></div><small>0% <span style="float:right">100%</span></small><p id="peak"></p></section></main>
+<section id="checks"><h2>Verification runs</h2><p>Workers are threads or MPI ranks. CUDA uses one GPU when listed. Seconds are internal wall times. Compare matching cases only.</p><table><thead><tr><th>Case</th><th>Backend</th><th>Workers</th><th>Trial</th><th>Seconds</th><th>Max |Δ|</th><th>Status</th></tr></thead><tbody>@ROWS@</tbody></table></section>
+<script>
+const data=@DATA@,spots=@SPOTS@,maps=@MAPS@,el=id=>document.getElementById(id);
+for(let i=1;i<=16;i++)el('member').add(new Option(i,i));
+function draw(){
+ const h=+el('hour').value-1,k=48*el('member').selectedIndex+h;
+ el('label').textContent='Hour '+(h+1)+' / 48';
+ el('grid').innerHTML=[6,7,8,3,4,5,0,1,2].map(i=>{
+ const x=data[k*10+i][0];return '<article style="background:rgba(241,142,56,'+Math.min(1,x/180)+')"><small>Zone '+(i+1)+'</small><br>'+x.toFixed(2)+'</article>'}).join('');
+ const [avg,max,a,b]=data[k*10+9];
+ el('details').innerHTML='Domain mean <b>'+avg+'</b> · maximum <b>'+max+'</b><br>Top cell (x, y) = ('+spots[k].join(', ')+')<br>Cells above 150 and 250 = '+a+' and '+b;
+ const ctx=el('map').getContext('2d');let i=0,p=0;
+ for(let run of maps[h]){let v=run[el('threshold').selectedIndex];p=Math.max(p,v);let t=v/16;ctx.fillStyle='rgb('+[233*(1-t),242-156*t,237-152*t].join(',')+')';for(let j=0;j<run[2];j++,i++)ctx.fillRect(i%120,119-Math.floor(i/120),1,1)}
+ el('peak').textContent='Highest cell frequency = '+p+'/16 ('+100*p/16+'%).';
+}
+document.oninput=draw;draw()
+</script></html>

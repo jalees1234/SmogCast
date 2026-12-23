@@ -1,0 +1,290 @@
+g++ (Debian 14.2.0-19) 14.2.0
+mpirun (Open MPI) 5.0.7
+data/LICENSE-Apache-2.0.txt: OK
+data/SOURCES.md: OK
+data/cases.csv: OK
+data/first48.csv: OK
+data/holdout.csv: OK
+data/initial.csv: OK
+data/lahore_768.csv: OK
+data/selection.csv: OK
++ bin/unit
+PASS: uniform, signed gradients, emission, decay, weighting, ties and strict thresholds
++ bin/unit-omp
+PASS: uniform, signed gradients, emission, decay, weighting, ties and strict thresholds
++ mpirun --oversubscribe -np 4 bin/mpi S 0 results/full-rrPTGTjh/invalid
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+Error: Members must be 1..16
+Error: Members must be 1..16
+Error: Members must be 1..16
+Error: Members must be 1..16
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 2 in communicator MPI_COMM_WORLD
+  Proc: [[26197,1],2]
+  Errorcode: 1
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+prterun has exited due to process rank 0 with PID 0 on node e83d4daee6c5 calling
+"abort". This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+--------------------------------------------------------------------------
+PASS expected rejection
++ bin/serial S 2 results/full-rrPTGTjh/invalid data/first48.csv
+Error: Missing hourly rows
+PASS expected rejection
++ bin/serial S 1 results/full-rrPTGTjh/S-1-serial
+S,1,1,0.028585718,0.01189009,0.008696618,0.119103488,0.168297514
+PASS S-1 serial 1 trial 1 max error 0.0
++ bin/openmp S 1 results/full-rrPTGTjh/S-1-openmp1
+S,1,1,0.003209147,0.011119001,0.008597122,0.109046309,0.131980491
+PASS S-1 openmp 1 trial 1 max error 0.0
++ bin/openmp S 1 results/full-rrPTGTjh/S-1-openmp1
+S,1,1,0.003300488,0.011686585,0.008995761,0.124084681,0.148076795
+PASS S-1 openmp 1 trial 2 max error 0.0
++ bin/openmp S 1 results/full-rrPTGTjh/S-1-openmp7
+S,1,7,0.005509743,0.008420988,0.004086885,0.115829209,0.133859859
+PASS S-1 openmp 7 trial 1 max error 0.0
++ bin/openmp S 1 results/full-rrPTGTjh/S-1-openmp7
+S,1,7,0.004163342,0.007509498,0.003748442,0.108878656,0.124310854
+PASS S-1 openmp 7 trial 2 max error 0.0
++ mpirun --oversubscribe -np 1 bin/mpi S 1 results/full-rrPTGTjh/S-1-mpi1
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 0 owns [0,1) zero-based
+S,1,1,0.003068003,0.011663422,0.008248062,0.111430612,0.134421269
+PASS S-1 mpi 1 trial 1 max error 0.0
++ mpirun --oversubscribe -np 1 bin/mpi S 1 results/full-rrPTGTjh/S-1-mpi1
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 0 owns [0,1) zero-based
+S,1,1,0.003317623,0.011993259,0.008143742,0.110122257,0.133587056
+PASS S-1 mpi 1 trial 2 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi S 1 results/full-rrPTGTjh/S-1-mpi4
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 1 owns [0,0) zero-based
+rank 0 owns [0,0) zero-based
+rank 2 owns [0,0) zero-based
+rank 3 owns [0,1) zero-based
+S,1,4,0.004212452,0,0,0.167741452,0.171954265
+PASS S-1 mpi 4 trial 1 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi S 1 results/full-rrPTGTjh/S-1-mpi4
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 1 owns [0,0) zero-based
+rank 2 owns [0,0) zero-based
+rank 3 owns [0,1) zero-based
+rank 0 owns [0,0) zero-based
+S,1,4,0.01295075,0,0,0.16564488,0.178596401
+PASS S-1 mpi 4 trial 2 max error 0.0
++ bin/serial S 5 results/full-rrPTGTjh/S-5-serial
+S,5,1,0.002953128,0.057132285,0.0365035,0.111795683,0.208440521
+PASS S-5 serial 1 trial 1 max error 0.0
++ bin/openmp S 5 results/full-rrPTGTjh/S-5-openmp2
+S,5,2,0.003121442,0.036105238,0.024974917,0.111713645,0.175979877
+PASS S-5 openmp 2 trial 1 max error 0.0
++ bin/openmp S 5 results/full-rrPTGTjh/S-5-openmp2
+S,5,2,0.003457366,0.030816745,0.023704593,0.11121306,0.169235404
+PASS S-5 openmp 2 trial 2 max error 0.0
++ bin/openmp S 5 results/full-rrPTGTjh/S-5-openmp4
+S,5,4,0.004146543,0.03253161,0.020769294,0.115637379,0.173157736
+PASS S-5 openmp 4 trial 1 max error 0.0
++ bin/openmp S 5 results/full-rrPTGTjh/S-5-openmp4
+S,5,4,0.003189893,0.033478439,0.021442299,0.113918165,0.172075722
+PASS S-5 openmp 4 trial 2 max error 0.0
++ bin/openmp S 5 results/full-rrPTGTjh/S-5-openmp7
+S,5,7,0.004217768,0.022278278,0.017011201,0.112996042,0.156557334
+PASS S-5 openmp 7 trial 1 max error 0.0
++ bin/openmp S 5 results/full-rrPTGTjh/S-5-openmp7
+S,5,7,0.004006306,0.022645895,0.018329414,0.112612241,0.157647691
+PASS S-5 openmp 7 trial 2 max error 0.0
++ mpirun --oversubscribe -np 2 bin/mpi S 5 results/full-rrPTGTjh/S-5-mpi2
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 1 owns [2,5) zero-based
+rank 0 owns [0,2) zero-based
+S,5,2,0.004519442,0.025735041,0.015799676,0.133899273,0.179974385
+PASS S-5 mpi 2 trial 1 max error 0.0
++ mpirun --oversubscribe -np 2 bin/mpi S 5 results/full-rrPTGTjh/S-5-mpi2
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 1 owns [2,5) zero-based
+rank 0 owns [0,2) zero-based
+S,5,2,0.003282459,0.023580875,0.015660141,0.132623564,0.175167109
+PASS S-5 mpi 2 trial 2 max error 0.0
++ mpirun --oversubscribe -np 3 bin/mpi S 5 results/full-rrPTGTjh/S-5-mpi3
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 0 owns [0,1) zero-based
+rank 1 owns [1,3) zero-based
+rank 2 owns [3,5) zero-based
+S,5,3,0.003062445,0.0118997,0.007931114,0.13331387,0.156218565
+PASS S-5 mpi 3 trial 1 max error 0.0
++ mpirun --oversubscribe -np 3 bin/mpi S 5 results/full-rrPTGTjh/S-5-mpi3
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 2 owns [3,5) zero-based
+rank 0 owns [0,1) zero-based
+rank 1 owns [1,3) zero-based
+S,5,3,0.003861703,0.012134558,0.008000847,0.132385847,0.156394264
+PASS S-5 mpi 3 trial 2 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi S 5 results/full-rrPTGTjh/S-5-mpi4
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 3 owns [3,5) zero-based
+rank 0 owns [0,1) zero-based
+rank 2 owns [2,3) zero-based
+rank 1 owns [1,2) zero-based
+S,5,4,0.003315658,0.011565738,0.007995259,0.147600545,0.170488526
+PASS S-5 mpi 4 trial 1 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi S 5 results/full-rrPTGTjh/S-5-mpi4
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 1 owns [1,2) zero-based
+rank 0 owns [0,1) zero-based
+rank 3 owns [3,5) zero-based
+rank 2 owns [2,3) zero-based
+S,5,4,0.003190261,0.011438556,0.007825451,0.134756504,0.157221247
+PASS S-5 mpi 4 trial 2 max error 0.0
++ bin/serial S 16 results/full-rrPTGTjh/S-16-serial
+S,16,1,0.003398832,0.17711414,0.140980775,0.124013157,0.445653232
+PASS Phase 1 archived hashes S
+PASS S-16 serial 1 trial 1 max error 0.0
++ bin/openmp S 16 results/full-rrPTGTjh/S-16-openmp4
+S,16,4,0.004508977,0.063638587,0.063793479,0.130277282,0.262363326
+PASS S-16 openmp 4 trial 1 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi S 16 results/full-rrPTGTjh/S-16-mpi4
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 3 owns [12,16) zero-based
+rank 2 owns [8,12) zero-based
+rank 1 owns [4,8) zero-based
+rank 0 owns [0,4) zero-based
+S,16,4,0.008741504,0.050443929,0.031516282,0.190952796,0.281697939
+PASS S-16 mpi 4 trial 1 max error 0.0
++ bin/serial M 1 results/full-rrPTGTjh/M-1-serial
+M,1,1,0.008729196,0.869872804,0.076525838,0.11662095,1.072789875
+PASS M-1 serial 1 trial 1 max error 0.0
++ bin/openmp M 1 results/full-rrPTGTjh/M-1-openmp1
+M,1,1,0.014711812,0.871110972,0.082346088,0.122523966,1.090782103
+PASS M-1 openmp 1 trial 1 max error 0.0
++ bin/openmp M 1 results/full-rrPTGTjh/M-1-openmp1
+M,1,1,0.009773765,0.886897472,0.091621013,0.128627848,1.116998712
+PASS M-1 openmp 1 trial 2 max error 0.0
++ bin/openmp M 1 results/full-rrPTGTjh/M-1-openmp7
+M,1,7,0.018925191,0.3125303,0.023510221,0.118379788,0.473426189
+PASS M-1 openmp 7 trial 1 max error 0.0
++ bin/openmp M 1 results/full-rrPTGTjh/M-1-openmp7
+M,1,7,0.006854214,0.323242378,0.023113763,0.149511311,0.502799393
+PASS M-1 openmp 7 trial 2 max error 0.0
++ mpirun --oversubscribe -np 1 bin/mpi M 1 results/full-rrPTGTjh/M-1-mpi1
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 0 owns [0,1) zero-based
+M,1,1,0.021066456,1.003286603,0.090715024,0.139561499,1.256926055
+PASS M-1 mpi 1 trial 1 max error 0.0
++ mpirun --oversubscribe -np 1 bin/mpi M 1 results/full-rrPTGTjh/M-1-mpi1
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 0 owns [0,1) zero-based
+M,1,1,0.011290625,0.961059319,0.084028508,0.156632879,1.214676671
+PASS M-1 mpi 1 trial 2 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi M 1 results/full-rrPTGTjh/M-1-mpi4
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 2 owns [0,0) zero-based
+rank 3 owns [0,1) zero-based
+rank 1 owns [0,0) zero-based
+rank 0 owns [0,0) zero-based
+M,1,4,0.016861932,0,0,1.425682029,1.442544421
+PASS M-1 mpi 4 trial 1 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi M 1 results/full-rrPTGTjh/M-1-mpi4
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 3 owns [0,1) zero-based
+rank 1 owns [0,0) zero-based
+rank 0 owns [0,0) zero-based
+rank 2 owns [0,0) zero-based
+M,1,4,0.008125436,0,0,1.084471639,1.092597657
+PASS M-1 mpi 4 trial 2 max error 0.0
++ bin/serial M 5 results/full-rrPTGTjh/M-5-serial
+M,5,1,0.006302923,4.331086085,0.379159014,0.128871384,4.847161588
+PASS M-5 serial 1 trial 1 max error 0.0
++ bin/openmp M 5 results/full-rrPTGTjh/M-5-openmp4
+M,5,4,0.013255749,1.474373743,0.134494165,0.135719333,1.759705536
+PASS M-5 openmp 4 trial 1 max error 0.0
++ bin/openmp M 5 results/full-rrPTGTjh/M-5-openmp4
+M,5,4,0.008076797,1.288251994,0.112976138,0.119999149,1.53014079
+PASS M-5 openmp 4 trial 2 max error 0.0
++ mpirun --oversubscribe -np 3 bin/mpi M 5 results/full-rrPTGTjh/M-5-mpi3
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 1 owns [1,3) zero-based
+rank 0 owns [0,1) zero-based
+rank 2 owns [3,5) zero-based
+M,5,3,0.009376578,0.924781889,0.089219382,1.186003934,2.210812603
+PASS M-5 mpi 3 trial 1 max error 0.0
++ mpirun --oversubscribe -np 3 bin/mpi M 5 results/full-rrPTGTjh/M-5-mpi3
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 2 owns [3,5) zero-based
+rank 1 owns [1,3) zero-based
+rank 0 owns [0,1) zero-based
+M,5,3,0.008436266,0.860591132,0.074570446,1.192857093,2.13771813
+PASS M-5 mpi 3 trial 2 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi M 5 results/full-rrPTGTjh/M-5-mpi4
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 3 owns [3,5) zero-based
+rank 1 owns [1,2) zero-based
+rank 0 owns [0,1) zero-based
+rank 2 owns [2,3) zero-based
+M,5,4,0.009346853,0.969335014,0.08245896,1.125919414,2.188326377
+PASS M-5 mpi 4 trial 1 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi M 5 results/full-rrPTGTjh/M-5-mpi4
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 2 owns [2,3) zero-based
+rank 0 owns [0,1) zero-based
+rank 1 owns [1,2) zero-based
+rank 3 owns [3,5) zero-based
+M,5,4,0.006285065,0.950450969,0.085990121,1.15436247,2.198524253
+PASS M-5 mpi 4 trial 2 max error 0.0
++ bin/serial S 1 results/full-rrPTGTjh/S-1-edge-serial data/first48.csv results/full-rrPTGTjh/edge.csv 0.00001
+S,1,1,0.00776939,0.010979757,0.010578605,0.105360323,0.134708258
+PASS S-1-edge serial 1 trial 1 max error 0.0
++ bin/openmp S 1 results/full-rrPTGTjh/S-1-edge-openmp7 data/first48.csv results/full-rrPTGTjh/edge.csv 0.00001
+S,1,7,0.008106066,0.004179756,0.003951279,0.113854389,0.130100563
+PASS S-1-edge openmp 7 trial 1 max error 0.0
++ bin/openmp S 1 results/full-rrPTGTjh/S-1-edge-openmp7 data/first48.csv results/full-rrPTGTjh/edge.csv 0.00001
+S,1,7,0.009198053,0.02191082,0.009127581,0.10828961,0.148535447
+PASS S-1-edge openmp 7 trial 2 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi S 1 results/full-rrPTGTjh/S-1-edge-mpi4 data/first48.csv results/full-rrPTGTjh/edge.csv 0.00001
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 0 owns [0,0) zero-based
+rank 2 owns [0,0) zero-based
+rank 3 owns [0,1) zero-based
+rank 1 owns [0,0) zero-based
+S,1,4,0.007379005,0,0,0.165215421,0.172595188
+PASS S-1-edge mpi 4 trial 1 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi S 1 results/full-rrPTGTjh/S-1-edge-mpi4 data/first48.csv results/full-rrPTGTjh/edge.csv 0.00001
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 1 owns [0,0) zero-based
+rank 0 owns [0,0) zero-based
+rank 2 owns [0,0) zero-based
+rank 3 owns [0,1) zero-based
+S,1,4,0.007542014,0,0,0.177787579,0.185330294
+PASS S-1-edge mpi 4 trial 2 max error 0.0
++ bin/serial M 16 results/full-rrPTGTjh/M-16-serial
+M,16,1,0.006237905,14.171012239,1.534055004,0.191405197,15.906404549
+PASS Phase 1 archived hashes M
+PASS M-16 serial 1 trial 1 max error 0.0
++ bin/openmp M 16 results/full-rrPTGTjh/M-16-openmp4
+M,16,4,0.039110309,4.980019304,0.527333497,0.156570172,5.707526297
+PASS M-16 openmp 4 trial 1 max error 0.0
++ mpirun --oversubscribe -np 4 bin/mpi M 16 results/full-rrPTGTjh/M-16-mpi4
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
+rank 1 owns [4,8) zero-based
+rank 0 owns [0,4) zero-based
+rank 2 owns [8,12) zero-based
+rank 3 owns [12,16) zero-based
+M,16,4,0.029726196,4.001858874,0.309798415,0.548005636,4.891270113
+PASS M-16 mpi 4 trial 1 max error 0.0
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tests/reference.py results/full-rrPTGTjh/M-1-serial M 1
+M PASS: members 1 hours 48, map rows 691200 max absolute error 4.646949491871055e-11
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tests/reference.py results/full-rrPTGTjh/M-16-serial M 16
+M PASS: members 16 hours 48, map rows 691200 max absolute error 2.6713564693636727e-10
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tests/reference.py results/full-rrPTGTjh/M-5-serial M 5
+M PASS: members 5 hours 48, map rows 691200 max absolute error 7.599965101690032e-11
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tests/reference.py results/full-rrPTGTjh/S-1-serial S 1
+S PASS: members 1 hours 48, map rows 691200 max absolute error 3.858247055177344e-11
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tests/reference.py results/full-rrPTGTjh/S-16-serial S 16
+S PASS: members 16 hours 48, map rows 691200 max absolute error 1.922302317325375e-10
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tests/reference.py results/full-rrPTGTjh/S-5-serial S 5
+S PASS: members 5 hours 48, map rows 691200 max absolute error 5.1599613470898475e-11
+PASS all requested checks for full

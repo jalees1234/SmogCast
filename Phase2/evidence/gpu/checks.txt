@@ -1,0 +1,111 @@
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+Wed Dec 23 07:53:53 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   40C    P0             26W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+data/LICENSE-Apache-2.0.txt: OK
+data/SOURCES.md: OK
+data/cases.csv: OK
+data/first48.csv: OK
+data/holdout.csv: OK
+data/initial.csv: OK
+data/lahore_768.csv: OK
+data/selection.csv: OK
++ bin/unit
+PASS: uniform, signed gradients, emission, decay, weighting, ties and strict thresholds
++ bin/serial S 2 results/gpu-full-eaoxBfRC/invalid data/first48.csv
+Error: Missing hourly rows
+PASS expected rejection
++ bin/serial S 1 results/gpu-full-eaoxBfRC/S-1-serial
+S,1,1,0.005886128,0.026609015,0.014478564,0.211693369,0.258696974
+PASS S-1 serial 1 trial 1 max error 0.0
++ bin/cuda S 1 results/gpu-full-eaoxBfRC/S-1-cuda1
+S,1,1,0.301882331,0.008961624,0.009409184,0.199960333,0.520298952
+PASS S-1 cuda 1 trial 1 max error 1.5631940186722204e-13
++ bin/cuda S 1 results/gpu-full-eaoxBfRC/S-1-cuda1
+S,1,1,0.20869958,0.008504143,0.009544261,0.200031906,0.42682418
+PASS S-1 cuda 1 trial 2 max error 1.5631940186722204e-13
++ bin/serial S 5 results/gpu-full-eaoxBfRC/S-5-serial
+S,5,1,0.004922183,0.125636479,0.061362576,0.214875193,0.406900698
+PASS S-5 serial 1 trial 1 max error 0.0
++ bin/cuda S 5 results/gpu-full-eaoxBfRC/S-5-cuda1
+S,5,1,0.204994707,0.044944415,0.05716489,0.268171929,0.575539304
+PASS S-5 cuda 1 trial 1 max error 1.7053025658242404e-13
++ bin/cuda S 5 results/gpu-full-eaoxBfRC/S-5-cuda1
+S,5,1,0.218088713,0.043984366,0.04740347,0.208827557,0.518525956
+PASS S-5 cuda 1 trial 2 max error 1.7053025658242404e-13
++ bin/serial S 16 results/gpu-full-eaoxBfRC/S-16-serial
+S,16,1,0.005698432,0.396640422,0.23525238,0.25323685,0.891115885
+PASS Phase 1 archived hashes S
+PASS S-16 serial 1 trial 1 max error 0.0
++ bin/cuda S 16 results/gpu-full-eaoxBfRC/S-16-cuda1
+S,16,1,0.218480836,0.158462512,0.232801094,0.500962298,1.111656816
+PASS S-16 cuda 1 trial 1 max error 4.547473508864641e-13
++ bin/serial M 1 results/gpu-full-eaoxBfRC/M-1-serial
+M,1,1,0.014588844,2.332975981,0.185380528,0.225723805,2.760061356
+PASS M-1 serial 1 trial 1 max error 0.0
++ bin/cuda M 1 results/gpu-full-eaoxBfRC/M-1-cuda1
+M,1,1,0.290318253,0.179972935,0.070318944,0.204054688,0.74531336
+PASS M-1 cuda 1 trial 1 max error 6.252776074688882e-13
++ bin/cuda M 1 results/gpu-full-eaoxBfRC/M-1-cuda1
+M,1,1,0.170420114,0.144689675,0.067371752,0.201773336,0.584846175
+PASS M-1 cuda 1 trial 2 max error 6.252776074688882e-13
++ bin/serial M 5 results/gpu-full-eaoxBfRC/M-5-serial
+M,5,1,0.010498465,10.322902589,0.712194603,0.221295989,11.26847625
+PASS M-5 serial 1 trial 1 max error 0.0
++ bin/cuda M 5 results/gpu-full-eaoxBfRC/M-5-cuda1
+M,5,1,0.287361743,0.840315856,0.3500595,0.229464902,1.70967023
+PASS M-5 cuda 1 trial 1 max error 6.252776074688882e-13
++ bin/cuda M 5 results/gpu-full-eaoxBfRC/M-5-cuda1
+M,5,1,0.167542521,0.722461651,0.348185107,0.209192403,1.450030252
+PASS M-5 cuda 1 trial 2 max error 6.252776074688882e-13
++ bin/serial S 1 results/gpu-full-eaoxBfRC/S-1-edge-serial data/first48.csv results/gpu-full-eaoxBfRC/edge.csv 0.00001
+S,1,1,0.013279777,0.023372218,0.016644865,0.224484894,0.277815992
+PASS S-1-edge serial 1 trial 1 max error 0.0
++ bin/cuda S 1 results/gpu-full-eaoxBfRC/S-1-edge-cuda1 data/first48.csv results/gpu-full-eaoxBfRC/edge.csv 0.00001
+S,1,1,0.167754389,0.005214238,0.009581887,0.197995006,0.380597236
+PASS S-1-edge cuda 1 trial 1 max error 5.684341886080802e-14
++ bin/cuda S 1 results/gpu-full-eaoxBfRC/S-1-edge-cuda1 data/first48.csv results/gpu-full-eaoxBfRC/edge.csv 0.00001
+S,1,1,0.164492465,0.005134201,0.008933025,0.218819526,0.397423178
+PASS S-1-edge cuda 1 trial 2 max error 5.684341886080802e-14
++ bin/serial M 16 results/gpu-full-eaoxBfRC/M-16-serial
+M,16,1,0.010275986,32.861697812,2.729183137,0.26222674,35.86764434
+PASS Phase 1 archived hashes M
+PASS M-16 serial 1 trial 1 max error 0.0
++ bin/cuda M 16 results/gpu-full-eaoxBfRC/M-16-cuda1
+M,16,1,0.284539742,2.367362821,1.11231929,0.251593666,4.023705054
+PASS M-16 cuda 1 trial 1 max error 1.7053025658242404e-12
++ /usr/bin/python3 tests/reference.py results/gpu-full-eaoxBfRC/M-1-serial M 1
+M PASS: members 1 hours 48, map rows 691200 max absolute error 4.646949491871055e-11
++ /usr/bin/python3 tests/reference.py results/gpu-full-eaoxBfRC/M-16-serial M 16
+M PASS: members 16 hours 48, map rows 691200 max absolute error 2.6713564693636727e-10
++ /usr/bin/python3 tests/reference.py results/gpu-full-eaoxBfRC/M-5-serial M 5
+M PASS: members 5 hours 48, map rows 691200 max absolute error 7.599965101690032e-11
++ /usr/bin/python3 tests/reference.py results/gpu-full-eaoxBfRC/S-1-serial S 1
+S PASS: members 1 hours 48, map rows 691200 max absolute error 3.858247055177344e-11
++ /usr/bin/python3 tests/reference.py results/gpu-full-eaoxBfRC/S-16-serial S 16
+S PASS: members 16 hours 48, map rows 691200 max absolute error 1.922302317325375e-10
++ /usr/bin/python3 tests/reference.py results/gpu-full-eaoxBfRC/S-5-serial S 5
+S PASS: members 5 hours 48, map rows 691200 max absolute error 5.1599613470898475e-11
+PASS all requested checks for gpu-full
